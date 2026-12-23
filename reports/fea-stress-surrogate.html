@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Predicting stress in metal parts, Michael Forsyth</title>
+<meta name="description" content="Adding plate theory cut peak-stress error from 17% to 5%. A graph neural network that predicts the full stress field in a bracket, built on 1,500 parts solved by my own finite element code.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://michaelforsyth2000.github.io/reports/fea-stress-surrogate.html">
+<meta property="og:title" content="Predicting stress in metal parts, Michael Forsyth">
+<meta property="og:description" content="Adding plate theory cut peak-stress error from 17% to 5%. A graph neural network that predicts the full stress field in a bracket, built on 1,500 parts solved by my own finite element code.">
+<meta property="og:image" content="https://michaelforsyth2000.github.io/images/link-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../images/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="../images/icon-phone.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<button class="menu-button" type="button" popovertarget="menu">Menu</button>
+<nav class="menu" id="menu" popover aria-label="Main">
+  <div class="wrap">
+    <div>
+      <h2>Projects finished</h2>
+      <ul><li><a href="../index.html#acoustic-contact-triage">Identifying ships by sound</a></li><li><a href="../index.html#air-picture-tracker">Tracking aircraft on noisy radar</a></li><li><a href="../index.html#ml-for-machining">Predicting tool wear</a></li><li><a href="../index.html#fea-stress-surrogate">Predicting stress in metal parts</a></li></ul>
+    </div>
+    <div>
+      <h2>What I’ve learnt</h2>
+      <ul><li><a href="../reports/acoustic-contact-triage.html">How you split the data matters</a></li><li><a href="../reports/air-picture-tracker.html">Break your own system on purpose</a></li><li><a href="../reports/ml-for-machining.html">Try the simple thing first</a></li><li><a href="../reports/fea-stress-surrogate.html">Reach for the physics first</a></li></ul>
+    </div>
+    <div>
+      <h2>Michael</h2>
+      <ul><li><a href="../index.html#about">About me</a></li><li><a href="../Michael-Forsyth-CV.pdf">My CV (PDF)</a></li><li><a href="../index.html#future">Future projects</a></li><li><a href="../index.html#contact">Get in touch</a></li><li><a href="https://www.linkedin.com/in/michaelforsyth1/">LinkedIn</a></li><li><a href="https://github.com/MichaelForsyth2000">GitHub</a></li></ul>
+    </div>
+    <div>
+      <h2>Efficiency agents</h2>
+      <ul><li><a href="../agents.html">All the guides</a></li><li><a href="../agents/morning-brief.html">Morning brief</a></li><li><a href="../agents/inbox-helper.html">Inbox helper</a></li><li><a href="../agents/job-application-coach.html">Job application coach</a></li><li><a href="../agents/day-planner-in-python.html">Day planner in Python</a></li></ul>
+    </div>
+  </div>
+  <button class="close" type="button" popovertarget="menu" popovertargetaction="hide">Close</button>
+</nav>
+<header class="bar-top wrap"><a href="../index.html">Michael Forsyth</a></header>
+<main id="main">
+<div class="wrap">
+  <div class="top">
+    <h1>Predicting stress in metal parts</h1>
+    <p class="finding">Adding plate theory cut peak-stress error from 17% to 5%.</p>
+    <p>A graph neural network that predicts the full stress field in a bracket, built on 1,500 parts solved by my own finite element code.</p>
+    <p class="note">Called <code>fea-gnn-stress-surrogate</code> on GitHub.</p>
+    <div class="links"><a href="https://github.com/MichaelForsyth2000/fea-gnn-stress-surrogate">Code</a><a href="https://github.com/MichaelForsyth2000/fea-gnn-stress-surrogate/blob/main/docs/report.md">Full report</a></div>
+  </div>
+  <figure class="output">
+    <img src="../images/stress-three-holes.jpg" width="1600" height="640" alt="Stress field in a plate with three holes, brightest at the fixed left edge and around the holes">
+    <figcaption>Stress in a plate with three holes, from my solver. Paler means higher. It is fixed on the left and pulled down on the right.</figcaption>
+  </figure>
+
+  <section class="split" id="why">
+    <h2>Why it matters</h2>
+    <div>
+      <p class="say">The highest stress decides whether a part is safe. The network checked 2,000 hole layouts in 75 seconds, then I checked the best 20 with full simulations.</p>
+    </div>
+  </section>
+
+  <section class="split" id="decisions">
+    <h2>Decisions, and why</h2>
+    <div>
+      <div class="lesson">
+        <h3>Go past flat plates</h3>
+        <p>I could have stopped at 2D. I took it to 3D brackets and then to 381 real jet engine brackets, where it got much harder.</p>
+      </div>
+      <div class="lesson">
+        <h3>Write my own solver first</h3>
+        <p>I checked it against textbook answers before training anything. A model can’t be more right than the data it learns from.</p>
+      </div>
+      <div class="lesson">
+        <h3>Teach the network to correct plate theory</h3>
+        <p>Simple theory already explains most of the stress. The network only has to learn what the theory misses.</p>
+      </div>
+      <div class="lesson">
+        <h3>Leave out the 5 mm beside the clamp</h3>
+        <p>The stress there keeps rising as the mesh gets finer, so it isn’t a real value. Counting it would have made every score meaningless.</p>
+      </div>
+      <div class="lesson">
+        <h3>Add a safety margin before choosing a design</h3>
+        <p>Every prediction is raised by about 12%. With the margin, 19 of the 20 best designs were truly safe, up from 18.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="split" id="learnt">
+    <h2>What I learnt</h2>
+    <div>
+      <div class="lesson">
+        <h3>Reach for the physics first</h3>
+        <p>My first network lost to a simple tree model. I could have tuned it for weeks. Giving it basic plate theory to correct fixed it in an afternoon.</p>
+      </div>
+      <div class="lesson">
+        <h3>Knowing the theory matters as much as the ML</h3>
+        <p>The largest stresses in my first runs were at the clamped corners, which was an effect of the mesh and not real. My first 3D beams were also 15 to 70% too stiff until I changed the element type.</p>
+      </div>
+      <div class="lesson">
+        <h3>Check which way the model is wrong</h3>
+        <p>The network tends to guess peak stress too low on new shapes, which is the unsafe direction. I added a measured margin before using it to choose designs.</p>
+      </div>
+      <div class="lesson">
+        <h3>Real parts are much harder</h3>
+        <p>On 381 real jet engine brackets there was no simple theory to start from. The network beat the tree model, but its error was still 51 to 54% across the whole part.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="split" id="result">
+    <h2>The result</h2>
+    <div>
+      <h3>Peak-stress error on new 2D plates</h3>
+      <figure>
+<div class="bars">
+  <div class="bar"><span>Network alone</span><span><i style="--v:1.000"></i>17.3%</span></div>
+  <div class="bar"><span>Simple tree model</span><span><i style="--v:0.636"></i>11.0%</span></div>
+  <div class="bar key"><span>Network with plate theory</span><span><i style="--v:0.295"></i>5.1%</span></div>
+</div>
+<figcaption>Mean error in the peak stress on 140 designs kept back for testing. With 3 holes, after training on 1 and 2, the best model’s error rose to 9.0%.</figcaption>
+</figure>
+    </div>
+  </section>
+
+  <section class="split" id="steps">
+    <h2>What each step does</h2>
+    <details>
+    <summary>Show the 10 steps and their files</summary>
+    <ol class="steps">
+      <li><div>
+        <h3>Build and check the solver</h3>
+        <p>Solves stress in plates with holes and compares it with a textbook answer.</p>
+        <p class="files"><code>src/fea_surrogate/solver.py</code>, <code>scripts/verify_kirsch.py</code></p>
+      </div></li>
+      <li><div>
+        <h3>Generate the parts</h3>
+        <p>Makes 800 plates and 700 3D brackets from a script, so nothing is borrowed.</p>
+        <p class="files"><code>dataset.py</code>, <code>dataset3d.py</code></p>
+      </div></li>
+      <li><div>
+        <h3>Set a score to beat</h3>
+        <p>Trains tree models on simple measurements of each hole.</p>
+        <p class="files"><code>baselines.py</code></p>
+      </div></li>
+      <li><div>
+        <h3>Train the network</h3>
+        <p>Treats the mesh as a graph and learns what plate theory gets wrong.</p>
+        <p class="files"><code>gnn.py</code></p>
+      </div></li>
+      <li><div>
+        <h3>Test on shapes it hasn’t seen</h3>
+        <p>More holes, bigger holes and finer meshes than it trained on.</p>
+        <p class="files"><code>scripts/summarise_results.py</code>, <code>scripts/test_finer_mesh.py</code></p>
+      </div></li>
+      <li><div>
+        <h3>Use it to choose a design</h3>
+        <p>Screens 2,000 hole layouts in 75 seconds, then checks the best 20 with FEA.</p>
+        <p class="files"><code>scripts/optimise_holes.py</code>, <code>scripts/conformal_margin.py</code></p>
+      </div></li>
+      <li><div>
+        <h3>Move to 3D</h3>
+        <p>Repeats it on brackets, starting from beam theory.</p>
+        <p class="files"><code>solver3d.py</code>, <code>gnn3d.py</code></p>
+      </div></li>
+      <li><div>
+        <h3>Remove the material you don’t need</h3>
+        <p>Finds a stiff shape using about 30% of the material.</p>
+        <p class="files"><code>topopt.py</code>, <code>topopt3d.py</code></p>
+      </div></li>
+      <li><div>
+        <h3>Try real brackets</h3>
+        <p>Tests on 381 jet engine brackets from the public SimJEB set.</p>
+        <p class="files"><code>simjeb.py</code></p>
+      </div></li>
+      <li><div>
+        <h3>Make it a tool</h3>
+        <p>Takes your own STEP or STL part and returns the stresses and a safety factor.</p>
+        <p class="files"><code>cli.py</code></p>
+      </div></li>
+    </ol>
+    </details>
+  </section>
+
+  <section class="split" id="limits">
+    <h2>What it can’t do</h2>
+    <div>
+      <ul class="plain">
+        <li>On a mesh twice as fine as it trained on, the 2D peak error rose from 5.7% to 17.6%.</li>
+        <li>The speed-up in 2D is only about 3 times, because the part still has to be meshed.</li>
+        <li>The final design should still be checked with real FEA.</li>
+      </ul>
+      <div class="links"><a href="acoustic-contact-triage.html">Next report: Identifying ships by sound</a></div>
+    </div>
+  </section>
+</div>
+</main>
+<footer class="wrap">
+  <div class="links"><a href="mailto:michael.forsyth10@gmail.com">michael.forsyth10@gmail.com</a><a href="https://www.linkedin.com/in/michaelforsyth1/">LinkedIn</a><a href="https://github.com/MichaelForsyth2000">GitHub</a><a href="../Michael-Forsyth-CV.pdf">My CV</a><a href="../agents.html">Efficiency agents</a></div>
+  <p class="note">Ship recordings: UniqueShip, Ocean Networks Canada, CC BY 4.0, made louder with the lowest rumble removed. Aircraft tracks: TrajAir, CMU AirLab, CC BY 4.0. Milling data: HMoTP, Shandong University. Map tiles © OpenStreetMap contributors. Typeface: Hanken Grotesk.</p>
+</footer>
+<script src="../site.js"></script>
+</body>
+</html>

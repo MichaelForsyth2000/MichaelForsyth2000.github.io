@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Identifying ships by sound, Michael Forsyth</title>
+<meta name="description" content="64.5% right on ships it had never heard, where guessing would get 20%. A system that listens to underwater recordings, suggests what kind of vessel is there, and puts the ones it is most likely to get wrong in front of a person first.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://michaelforsyth2000.github.io/reports/acoustic-contact-triage.html">
+<meta property="og:title" content="Identifying ships by sound, Michael Forsyth">
+<meta property="og:description" content="64.5% right on ships it had never heard, where guessing would get 20%. A system that listens to underwater recordings, suggests what kind of vessel is there, and puts the ones it is most likely to get wrong in front of a person first.">
+<meta property="og:image" content="https://michaelforsyth2000.github.io/images/link-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../images/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="../images/icon-phone.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<button class="menu-button" type="button" popovertarget="menu">Menu</button>
+<nav class="menu" id="menu" popover aria-label="Main">
+  <div class="wrap">
+    <div>
+      <h2>Projects finished</h2>
+      <ul><li><a href="../index.html#acoustic-contact-triage">Identifying ships by sound</a></li><li><a href="../index.html#air-picture-tracker">Tracking aircraft on noisy radar</a></li><li><a href="../index.html#ml-for-machining">Predicting tool wear</a></li><li><a href="../index.html#fea-stress-surrogate">Predicting stress in metal parts</a></li></ul>
+    </div>
+    <div>
+      <h2>What I’ve learnt</h2>
+      <ul><li><a href="../reports/acoustic-contact-triage.html">How you split the data matters</a></li><li><a href="../reports/air-picture-tracker.html">Break your own system on purpose</a></li><li><a href="../reports/ml-for-machining.html">Try the simple thing first</a></li><li><a href="../reports/fea-stress-surrogate.html">Reach for the physics first</a></li></ul>
+    </div>
+    <div>
+      <h2>Michael</h2>
+      <ul><li><a href="../index.html#about">About me</a></li><li><a href="../Michael-Forsyth-CV.pdf">My CV (PDF)</a></li><li><a href="../index.html#future">Future projects</a></li><li><a href="../index.html#contact">Get in touch</a></li><li><a href="https://www.linkedin.com/in/michaelforsyth1/">LinkedIn</a></li><li><a href="https://github.com/MichaelForsyth2000">GitHub</a></li></ul>
+    </div>
+    <div>
+      <h2>Efficiency agents</h2>
+      <ul><li><a href="../agents.html">All the guides</a></li><li><a href="../agents/morning-brief.html">Morning brief</a></li><li><a href="../agents/inbox-helper.html">Inbox helper</a></li><li><a href="../agents/job-application-coach.html">Job application coach</a></li><li><a href="../agents/day-planner-in-python.html">Day planner in Python</a></li></ul>
+    </div>
+  </div>
+  <button class="close" type="button" popovertarget="menu" popovertargetaction="hide">Close</button>
+</nav>
+<header class="bar-top wrap"><a href="../index.html">Michael Forsyth</a></header>
+<main id="main">
+<div class="wrap">
+  <div class="top">
+    <h1>Identifying ships by sound</h1>
+    <p class="finding">64.5% right on ships it had never heard, where guessing would get 20%.</p>
+    <p>A system that listens to underwater recordings, suggests what kind of vessel is there, and puts the ones it is most likely to get wrong in front of a person first.</p>
+    <p class="note">Called <code>acoustic-contact-triage</code> on GitHub.</p>
+    <div class="links"><a href="https://github.com/MichaelForsyth2000/acoustic-contact-triage">Code</a><a href="https://github.com/MichaelForsyth2000/acoustic-contact-triage/blob/main/docs/report.md">Full report</a></div>
+  </div>
+  <figure class="output">
+    <img src="../images/operator-screen.jpg" width="2000" height="1137" alt="The operator screen: a queue of contacts on the left, and one unrecognised vessel with its sound picture on the right">
+    <figcaption>The operator screen. It replays real recordings, and the person makes the final call.</figcaption>
+  </figure>
+
+  <section class="split" id="why">
+    <h2>Why it matters</h2>
+    <div>
+      <p class="say">A person can’t listen to everything. With time to check 30% of the contacts, listening in this order reaches 46% of the mistakes instead of 30%.</p>
+    </div>
+  </section>
+
+  <section class="split" id="decisions">
+    <h2>Decisions, and why</h2>
+    <div>
+      <div class="lesson">
+        <h3>A language model of my own</h3>
+        <p>I wanted one in this project, not only calls to Claude. I fine-tuned a small open model on my MacBook, so the reports can be written with no internet.</p>
+      </div>
+      <div class="lesson">
+        <h3>A dataset I could check and share</h3>
+        <p>I planned to use DeepShip, but only 63 of about 611 recordings were public and it had no clear licence. UniqueShip is openly licensed and records which ship made each sound, and every test here depends on that.</p>
+      </div>
+      <div class="lesson">
+        <h3>Test on ships it had never heard</h3>
+        <p>It gives a lower score than mixing the clips at random. It’s also the only test that says how the system would do on the next ship.</p>
+      </div>
+      <div class="lesson">
+        <h3>Code decides and the language model explains</h3>
+        <p>The kind of ship, the confidence and the next step all come from code. The model only writes them up, and code then checks every number it used.</p>
+      </div>
+      <div class="lesson">
+        <h3>Say “cargo ship or tanker” when it can’t tell</h3>
+        <p>“Tanker” on its own was right for only 42 of 135 contacts, because the two sound nearly the same and real traffic has far more cargo ships. Naming both is right 98% of the time. I made this rule after seeing the results, so it still needs confirming on new ships.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="split" id="learnt">
+    <h2>What I learnt</h2>
+    <div>
+      <div class="lesson">
+        <h3>How you split the data matters more than the model</h3>
+        <p>My first model scored 75% when I split the clips at random and 61.5% on ships it had never heard. Most of that drop came from separating clips recorded on the same day. A model can learn that day’s weather and background instead of the ship. After this I only trusted results on ships it had never heard.</p>
+      </div>
+      <div class="lesson">
+        <h3>An average can hide the group being let down</h3>
+        <p>I built short lists meant to hold the right answer 90% of the time. The average looked fine, but passenger ships only got 76%. Setting a separate cutoff for each kind of vessel brought them all to about 90%.</p>
+      </div>
+      <div class="lesson">
+        <h3>Checks need checking too</h3>
+        <p>On the first full run, only 12% of the AI-written reports passed my number check. The mistake was in my check. Once I fixed it, 38 of 40 passed every check.</p>
+      </div>
+      <div class="lesson">
+        <h3>A small model can do a narrow job well</h3>
+        <p>I fine-tuned a small open model on my MacBook so reports could be written with no internet. Reports passing every check went from 5 of 40 to 39 of 40, but only after I moved the hard comparison into code.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="split" id="result">
+    <h2>The result</h2>
+    <div>
+      <h3>Same model, tested three ways</h3>
+      <figure>
+<div class="bars">
+  <div class="bar"><span>Clips split at random</span><span><i style="--v:1.000"></i>75.0%</span></div>
+  <div class="bar"><span>Same day kept together</span><span><i style="--v:0.832"></i>62.4%</span></div>
+  <div class="bar key"><span>Ships it never heard</span><span><i style="--v:0.820"></i>61.5%</span></div>
+</div>
+<figcaption>Accuracy of the same random forest on 18,003 clips from 3,162 vessels. My best model, which combines three approaches, reached 64.5% on unseen ships.</figcaption>
+</figure>
+    </div>
+  </section>
+
+  <section class="split" id="steps">
+    <h2>What each step does</h2>
+    <details>
+    <summary>Show the 13 steps and their files</summary>
+    <ol class="steps">
+      <li><div>
+        <h3>Get the recordings</h3>
+        <p>Downloads only the kinds of vessel I need, then counts the clips and ships to make sure nothing is missing.</p>
+        <p class="files"><code>scripts/download_data.py</code>, <code>scripts/check_data.py</code></p>
+      </div></li>
+      <li><div>
+        <h3>Measure what a sonar operator listens for</h3>
+        <p>Turns each clip into 45 numbers: the shape of the sound, steady machinery tones and the beat of the propeller.</p>
+        <p class="files"><code>src/acoustic_triage/features.py</code></p>
+      </div></li>
+      <li><div>
+        <h3>Test it honestly</h3>
+        <p>Splits the clips three ways and scores simple models on each, to see what happens on a ship it has never heard.</p>
+        <p class="files"><code>splits.py</code>, <code>baselines.py</code></p>
+      </div></li>
+      <li><div>
+        <h3>Let a network learn from the sound</h3>
+        <p>Draws each clip as a picture of pitch against time and trains a small neural network on the pictures.</p>
+        <p class="files"><code>pictures.py</code>, <code>cnn.py</code></p>
+      </div></li>
+      <li><div>
+        <h3>Borrow a network that already knows sound</h3>
+        <p>Adds a published network trained on everyday sounds. It was poor alone but added about a point when combined.</p>
+        <p class="files"><code>pretrained.py</code></p>
+      </div></li>
+      <li><div>
+        <h3>Say when it isn’t sure</h3>
+        <p>Corrects the confidence percentages and offers a short list when one answer isn’t safe.</p>
+        <p class="files"><code>confidence.py</code></p>
+      </div></li>
+      <li><div>
+        <h3>Notice something new</h3>
+        <p>Tests three ways of saying “I don’t recognise this” on boats it was never taught.</p>
+        <p class="files"><code>unknowns.py</code></p>
+      </div></li>
+      <li><div>
+        <h3>Search by sound</h3>
+        <p>Finds the past recordings that sound most alike, so a person can compare them.</p>
+        <p class="files"><code>search.py</code></p>
+      </div></li>
+      <li><div>
+        <h3>Decide what a person hears first</h3>
+        <p>Ranks the queue by how likely each answer is to be wrong. With time for 30% of contacts, this reached 46% of the mistakes instead of 30%.</p>
+        <p class="files"><code>triage.py</code></p>
+      </div></li>
+      <li><div>
+        <h3>Write a contact report</h3>
+        <p>Code makes the decision. A language model explains it, and code checks every number and source.</p>
+        <p class="files"><code>reports.py</code></p>
+      </div></li>
+      <li><div>
+        <h3>Train my own report writer</h3>
+        <p>Teaches a small open model to write the reports offline.</p>
+        <p class="files"><code>teacher.py</code>, <code>local_writer.py</code></p>
+      </div></li>
+      <li><div>
+        <h3>Guard it and watch it</h3>
+        <p>Only lets a new model in if it is clearly better, and raises an alarm when the incoming sound changes.</p>
+        <p class="files"><code>gate.py</code>, <code>drift.py</code></p>
+      </div></li>
+      <li><div>
+        <h3>Build the operator screen</h3>
+        <p>Puts the queue, the sound, the evidence and the person’s decision on one page.</p>
+        <p class="files"><code>app/console.py</code></p>
+      </div></li>
+    </ol>
+    </details>
+  </section>
+
+  <section class="split" id="limits">
+    <h2>What it can’t do</h2>
+    <div>
+      <ul class="plain">
+        <li>Fishing and sailing boats, which it was never taught, still mostly slip past the “I don’t recognise this” check.</li>
+        <li>The triage test assumes the operator is right 90% of the time. No real operator has used it.</li>
+        <li>It can’t notice a hydrophone slowly going quiet, because it ignores volume.</li>
+      </ul>
+      <div class="links"><a href="air-picture-tracker.html">Next report: Tracking aircraft on noisy radar</a></div>
+    </div>
+  </section>
+</div>
+</main>
+<footer class="wrap">
+  <div class="links"><a href="mailto:michael.forsyth10@gmail.com">michael.forsyth10@gmail.com</a><a href="https://www.linkedin.com/in/michaelforsyth1/">LinkedIn</a><a href="https://github.com/MichaelForsyth2000">GitHub</a><a href="../Michael-Forsyth-CV.pdf">My CV</a><a href="../agents.html">Efficiency agents</a></div>
+  <p class="note">Ship recordings: UniqueShip, Ocean Networks Canada, CC BY 4.0, made louder with the lowest rumble removed. Aircraft tracks: TrajAir, CMU AirLab, CC BY 4.0. Milling data: HMoTP, Shandong University. Map tiles © OpenStreetMap contributors. Typeface: Hanken Grotesk.</p>
+</footer>
+<script src="../site.js"></script>
+</body>
+</html>

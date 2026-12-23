@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tracking aircraft on noisy radar, Michael Forsyth</title>
+<meta name="description" content="About 10 times faster than Dstl’s Stone Soup in my busiest test hour, with an error of 233 m against 244 m. Follows several aircraft at once from noisy simulated radar over real flights, predicts where each one will be, and runs live on Azure.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://michaelforsyth2000.github.io/reports/air-picture-tracker.html">
+<meta property="og:title" content="Tracking aircraft on noisy radar, Michael Forsyth">
+<meta property="og:description" content="About 10 times faster than Dstl’s Stone Soup in my busiest test hour, with an error of 233 m against 244 m. Follows several aircraft at once from noisy simulated radar over real flights, predicts where each one will be, and runs live on Azure.">
+<meta property="og:image" content="https://michaelforsyth2000.github.io/images/link-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../images/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="../images/icon-phone.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<button class="menu-button" type="button" popovertarget="menu">Menu</button>
+<nav class="menu" id="menu" popover aria-label="Main">
+  <div class="wrap">
+    <div>
+      <h2>Projects finished</h2>
+      <ul><li><a href="../index.html#acoustic-contact-triage">Identifying ships by sound</a></li><li><a href="../index.html#air-picture-tracker">Tracking aircraft on noisy radar</a></li><li><a href="../index.html#ml-for-machining">Predicting tool wear</a></li><li><a href="../index.html#fea-stress-surrogate">Predicting stress in metal parts</a></li></ul>
+    </div>
+    <div>
+      <h2>What I’ve learnt</h2>
+      <ul><li><a href="../reports/acoustic-contact-triage.html">How you split the data matters</a></li><li><a href="../reports/air-picture-tracker.html">Break your own system on purpose</a></li><li><a href="../reports/ml-for-machining.html">Try the simple thing first</a></li><li><a href="../reports/fea-stress-surrogate.html">Reach for the physics first</a></li></ul>
+    </div>
+    <div>
+      <h2>Michael</h2>
+      <ul><li><a href="../index.html#about">About me</a></li><li><a href="../Michael-Forsyth-CV.pdf">My CV (PDF)</a></li><li><a href="../index.html#future">Future projects</a></li><li><a href="../index.html#contact">Get in touch</a></li><li><a href="https://www.linkedin.com/in/michaelforsyth1/">LinkedIn</a></li><li><a href="https://github.com/MichaelForsyth2000">GitHub</a></li></ul>
+    </div>
+    <div>
+      <h2>Efficiency agents</h2>
+      <ul><li><a href="../agents.html">All the guides</a></li><li><a href="../agents/morning-brief.html">Morning brief</a></li><li><a href="../agents/inbox-helper.html">Inbox helper</a></li><li><a href="../agents/job-application-coach.html">Job application coach</a></li><li><a href="../agents/day-planner-in-python.html">Day planner in Python</a></li></ul>
+    </div>
+  </div>
+  <button class="close" type="button" popovertarget="menu" popovertargetaction="hide">Close</button>
+</nav>
+<header class="bar-top wrap"><a href="../index.html">Michael Forsyth</a></header>
+<main id="main">
+<div class="wrap">
+  <div class="top">
+    <h1>Tracking aircraft on noisy radar</h1>
+    <p class="finding">About 10 times faster than Dstl’s Stone Soup in my busiest test hour, with an error of 233 m against 244 m.</p>
+    <p>Follows several aircraft at once from noisy simulated radar over real flights, predicts where each one will be, and runs live on Azure.</p>
+    <p class="note">Called <code>air-picture-tracker</code> on GitHub.</p>
+    <div class="links"><a href="https://michaelforsyth2000.github.io/air-picture-tracker/">Replay map</a><a href="https://air-picture.kindhill-319e89c3.uksouth.azurecontainerapps.io/docs">Live API (up to 30 seconds to start)</a><a href="https://github.com/MichaelForsyth2000/air-picture-tracker">Code</a></div>
+  </div>
+  <figure class="output">
+    <img src="../images/replay-map-dark.jpg" width="1400" height="850" alt="Replay map of tracked aircraft near Pittsburgh-Butler airport, with a flagged track in orange and a status panel">
+    <figcaption>Nine minutes into the replay, in dark colours. The orange track was flagged because it ended up far from where the model expected it.</figcaption>
+  </figure>
+
+  <section class="split" id="why">
+    <h2>Why it matters</h2>
+    <div>
+      <p class="say">It needs about 5 ms for each radar scan on half a processor, so it could run on a small computer beside the radar.</p>
+    </div>
+  </section>
+
+  <section class="split" id="decisions">
+    <h2>Decisions, and why</h2>
+    <div>
+      <div class="lesson">
+        <h3>A working system, not only a model</h3>
+        <p>I added a live service on Azure, a version for a small computer beside the radar, and a log of what could go wrong.</p>
+      </div>
+      <div class="lesson">
+        <h3>Simulated radar over real flights</h3>
+        <p>The flights are real, so I know exactly where each aircraft was and can measure every error. The cost is that the radar itself is simpler than a real one.</p>
+      </div>
+      <div class="lesson">
+        <h3>Measure it against Stone Soup</h3>
+        <p>A score means little alone. Dstl’s open-source tracker gave me something to compare with that I hadn’t written.</p>
+      </div>
+      <div class="lesson">
+        <h3>Keep the more careful way to combine two radars</h3>
+        <p>It scored no better than the simple way, 178 m against 173 m. I kept it because it doesn’t become overconfident when both radars make the same mistake, which real ones would.</p>
+      </div>
+      <div class="lesson">
+        <h3>Watch and warn, nothing more</h3>
+        <p>It tracks aircraft and points out unusual movement. It isn’t a targeting tool, and a flag only means “look at this”.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="split" id="learnt">
+    <h2>What I learnt</h2>
+    <div>
+      <div class="lesson">
+        <h3>Break it on purpose</h3>
+        <p>I fed the running system faults, such as a blind radar and a storm of false signals. It found two real bugs. One was a blinded radar that sent empty scans while the status still said “ok”. Both are fixed and now have tests.</p>
+      </div>
+      <div class="lesson">
+        <h3>A good average can fail when it matters most</h3>
+        <p>My first prediction circles held the aircraft 90% of the time overall, but only 84% in turns. Circles that adapt to the situation kept 88 to 92% in both, and were smaller on average.</p>
+      </div>
+      <div class="lesson">
+        <h3>Say so when something doesn’t work well</h3>
+        <p>The flag for unusual movement catches only 20% of sudden reversals at 0.18 false alarms per flight hour. Steep turns are normal at a training airfield. I left the number as it was instead of tuning it for the demo.</p>
+      </div>
+      <div class="lesson">
+        <h3>Benchmark against something you didn’t write</h3>
+        <p>My simple tracker landed within 5 m of Stone Soup’s, which told me the shared parts were right before I added anything clever.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="split" id="result">
+    <h2>The result</h2>
+    <div>
+      <h3>Tracking error in the busiest test hour</h3>
+      <figure>
+<div class="bars">
+  <div class="bar key"><span>My tracker</span><span><i style="--v:0.936"></i>233 m</span></div>
+  <div class="bar"><span>Stone Soup</span><span><i style="--v:0.980"></i>244 m</span></div>
+  <div class="bar"><span>My simpler version</span><span><i style="--v:1.000"></i>249 m</span></div>
+</div>
+<figcaption>GOSPA error, where lower is better. My tracker took 1.8 seconds and Stone Soup took 18. I tried eight radar settings. Mine did better in six, and Stone Soup did better in the two hardest.</figcaption>
+</figure>
+    </div>
+  </section>
+
+  <section class="split" id="steps">
+    <h2>What each step does</h2>
+    <details>
+    <summary>Show the 10 steps and their files</summary>
+    <ol class="steps">
+      <li><div>
+        <h3>Get real flights</h3>
+        <p>Downloads aircraft positions recorded around Pittsburgh-Butler airport and splits them by whole weeks, so training and testing never share a day.</p>
+        <p class="files"><code>scripts/download_data.py</code>, <code>scripts/build_tracks.py</code></p>
+      </div></li>
+      <li><div>
+        <h3>Simulate the radar</h3>
+        <p>Adds noise, missed detections and false signals. The tracker only ever sees these.</p>
+        <p class="files"><code>src/air_picture/radar.py</code></p>
+      </div></li>
+      <li><div>
+        <h3>Track the aircraft</h3>
+        <p>Mixes a model of straight flight with a model of turns, and works out which signal belongs to which aircraft.</p>
+        <p class="files"><code>filters.py</code>, <code>multitarget.py</code></p>
+      </div></li>
+      <li><div>
+        <h3>Predict where they will be</h3>
+        <p>Learns the correction to a straight-line guess, up to 60 seconds ahead.</p>
+        <p class="files"><code>motion.py</code></p>
+      </div></li>
+      <li><div>
+        <h3>Draw honest circles</h3>
+        <p>Turns each prediction into a circle that should hold the aircraft 90% of the time.</p>
+        <p class="files"><code>conformal.py</code></p>
+      </div></li>
+      <li><div>
+        <h3>Flag the unexpected</h3>
+        <p>Marks a track when it ends up far from its prediction twice in a row. A flag means “look at this”, nothing more.</p>
+        <p class="files"><code>flags.py</code></p>
+      </div></li>
+      <li><div>
+        <h3>Combine two radars</h3>
+        <p>A second radar cut the error from 262 m to 178 m.</p>
+        <p class="files"><code>fusion.py</code></p>
+      </div></li>
+      <li><div>
+        <h3>Run it as a service</h3>
+        <p>Takes one scan at a time and returns the picture with its status, on Azure or on a small device near the radar.</p>
+        <p class="files"><code>service.py</code>, <code>edge.py</code></p>
+      </div></li>
+      <li><div>
+        <h3>Add an assistant that cites its sources</h3>
+        <p>Claude answers questions using read-only tools. It passed all 42 of my test questions.</p>
+        <p class="files"><code>assistant.py</code>, <code>assistant_eval.py</code></p>
+      </div></li>
+      <li><div>
+        <h3>Write down what could go wrong</h3>
+        <p>A log of 13 hazards, with what controls each one and what risk is left.</p>
+        <p class="files"><code>docs/assurance.md</code></p>
+      </div></li>
+    </ol>
+    </details>
+  </section>
+
+  <section class="split" id="limits">
+    <h2>What it can’t do</h2>
+    <div>
+      <ul class="plain">
+        <li>The radar is simulated from real aircraft positions. Real radar has effects I haven’t modelled.</li>
+        <li>It was tuned at one airfield with mostly light aircraft.</li>
+        <li>A fake target that flies like a normal aircraft becomes a track in 12 seconds and is never flagged.</li>
+      </ul>
+      <div class="links"><a href="ml-for-machining.html">Next report: Predicting tool wear</a></div>
+    </div>
+  </section>
+</div>
+</main>
+<footer class="wrap">
+  <div class="links"><a href="mailto:michael.forsyth10@gmail.com">michael.forsyth10@gmail.com</a><a href="https://www.linkedin.com/in/michaelforsyth1/">LinkedIn</a><a href="https://github.com/MichaelForsyth2000">GitHub</a><a href="../Michael-Forsyth-CV.pdf">My CV</a><a href="../agents.html">Efficiency agents</a></div>
+  <p class="note">Ship recordings: UniqueShip, Ocean Networks Canada, CC BY 4.0, made louder with the lowest rumble removed. Aircraft tracks: TrajAir, CMU AirLab, CC BY 4.0. Milling data: HMoTP, Shandong University. Map tiles © OpenStreetMap contributors. Typeface: Hanken Grotesk.</p>
+</footer>
+<script src="../site.js"></script>
+</body>
+</html>

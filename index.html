@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Michael Forsyth, engineer in machine learning and AI</title>
+<meta name="claude:search" content="Portfolio website preview for an engineer: interactive projects, short reports on what was learnt, step-by-step guides to making your own AI agents, future project ideas and a contact form. A lake photograph turns into an underwater ship recording across the top.">
+<meta name="description" content="Michael Forsyth is an engineer in Oxfordshire, building machine learning and AI for engineering and defence. Four projects to try, and what each one taught me.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://michaelforsyth2000.github.io/">
+<meta property="og:title" content="Michael Forsyth, engineer in machine learning and AI">
+<meta property="og:description" content="Michael Forsyth is an engineer in Oxfordshire, building machine learning and AI for engineering and defence. Four projects to try, and what each one taught me.">
+<meta property="og:image" content="https://michaelforsyth2000.github.io/images/link-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="images/icon-phone.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<button class="menu-button" type="button" popovertarget="menu">Menu</button>
+<nav class="menu" id="menu" popover aria-label="Main">
+  <div class="wrap">
+    <div>
+      <h2>Projects finished</h2>
+      <ul><li><a href="index.html#acoustic-contact-triage">Identifying ships by sound</a></li><li><a href="index.html#air-picture-tracker">Tracking aircraft on noisy radar</a></li><li><a href="index.html#ml-for-machining">Predicting tool wear</a></li><li><a href="index.html#fea-stress-surrogate">Predicting stress in metal parts</a></li></ul>
+    </div>
+    <div>
+      <h2>What I’ve learnt</h2>
+      <ul><li><a href="reports/acoustic-contact-triage.html">How you split the data matters</a></li><li><a href="reports/air-picture-tracker.html">Break your own system on purpose</a></li><li><a href="reports/ml-for-machining.html">Try the simple thing first</a></li><li><a href="reports/fea-stress-surrogate.html">Reach for the physics first</a></li></ul>
+    </div>
+    <div>
+      <h2>Michael</h2>
+      <ul><li><a href="index.html#about">About me</a></li><li><a href="Michael-Forsyth-CV.pdf">My CV (PDF)</a></li><li><a href="index.html#future">Future projects</a></li><li><a href="index.html#contact">Get in touch</a></li><li><a href="https://www.linkedin.com/in/michaelforsyth1/">LinkedIn</a></li><li><a href="https://github.com/MichaelForsyth2000">GitHub</a></li></ul>
+    </div>
+    <div>
+      <h2>Efficiency agents</h2>
+      <ul><li><a href="agents.html">All the guides</a></li><li><a href="agents/morning-brief.html">Morning brief</a></li><li><a href="agents/inbox-helper.html">Inbox helper</a></li><li><a href="agents/job-application-coach.html">Job application coach</a></li><li><a href="agents/day-planner-in-python.html">Day planner in Python</a></li></ul>
+    </div>
+  </div>
+  <button class="close" type="button" popovertarget="menu" popovertargetaction="hide">Close</button>
+</nav>
+<header class="hero">
+  <picture>
+    <source media="(max-width: 60rem) and (orientation: portrait)" srcset="images/hero-phone.jpg" width="900" height="1900">
+    <img src="images/hero.jpg" width="2400" height="1620" alt="Michael standing by a turquoise lake with snowy mountains behind. The water turns into a picture of underwater sound." fetchpriority="high">
+  </picture>
+  <picture class="sound">
+    <source media="(max-width: 60rem) and (orientation: portrait)" srcset="images/hero-sound-phone.webp" width="900" height="1900">
+    <img src="images/hero-sound.webp" width="2400" height="1620" alt="">
+  </picture>
+  <div class="hero-text wrap">
+    <h1>Michael Forsyth</h1>
+    <p>Engineer in Oxfordshire, building machine learning and AI for engineering and defence.</p>
+    <div class="actions"><a class="button" href="#projects">See my projects</a><a href="#contact">Get in touch</a></div>
+    <p class="note">In the water: a real ship, recorded by an underwater microphone. <a href="#listen">Can you tell which kind?</a></p>
+  </div>
+</header>
+<main id="main">
+<section class="beside about" id="about">
+  <img src="images/canal.jpg" width="1512" height="1210" alt="Michael smiling beside a canal lined with timber-framed houses" loading="lazy">
+  <div class="wrap">
+    <div class="head">
+      <h2>About me</h2>
+      <p>I’m an engineer with a passion for applying machine learning and AI to solve complex engineering problems.</p>
+    </div>
+    <div class="story">
+      <p>I work as a manufacturing engineer in the defence industry, on machining simulation, material modelling and process development. I studied Sports Engineering at Loughborough University, and I’m back there part-time for an MSc in Advanced Manufacturing Engineering and Management.</p>
+      <p>The projects here are personal ones and use only public or simulated data. I choose the problem, build it with Claude, then run it and check the results myself. Each one teaches me where a method is strong, where it’s weak and when to use it.</p>
+      <p class="links"><a href="Michael-Forsyth-CV.pdf">Read my CV (PDF, 2 pages)</a><a href="https://www.linkedin.com/in/michaelforsyth1/">See my LinkedIn</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap head">
+    <h2>Projects</h2>
+    <p>Each one has something to try, using real results from the project.</p>
+  </div>
+
+  <article class="scene lead" id="acoustic-contact-triage">
+    <div class="wrap two">
+      <div class="words">
+        <h3>Identifying ships by sound</h3>
+        <p class="result"><b>64.5%</b> of recordings named correctly, on ships it had never heard. Guessing would get 20%.</p>
+      </div>
+      <div class="words">
+      <p>A system that listens to underwater recordings, suggests what kind of vessel is there, and puts the ones it is most likely to get wrong in front of a person first.</p>
+      <p><strong>Why it matters:</strong> A person can’t listen to everything. With time to check 30% of the contacts, listening in this order reaches 46% of the mistakes instead of 30%.</p>
+      <p><strong>My decision:</strong> I wanted a language model of my own in this project. I fine-tuned a small one on my MacBook, so the reports can be written with no internet.</p>
+      <div class="links"><a href="reports/acoustic-contact-triage.html">Decisions and what I learnt</a><a href="https://github.com/MichaelForsyth2000/acoustic-contact-triage">Code</a></div>
+      </div>
+    </div>
+    <div class="game" id="listen">
+      <div class="wrap head">
+        <h4>Which ship is this?</h4>
+        <p>Listen to eight real recordings and try to beat my model. Headphones help, because ships are mostly low sound.</p>
+      </div>
+      <div class="sea" aria-hidden="true"><img src="images/ship-1.webp" width="2000" height="700" alt=""><img class="lit" src="images/ship-1.webp" width="2000" height="700" alt=""><i></i></div>
+      <div class="wrap table">
+        <noscript><audio controls src="sounds/ship-1.mp3"></audio><p>This one is a tug.</p></noscript>
+        <div class="controls" hidden>
+          <button class="button" type="button" id="hear">Play recording 1 of 8</button>
+          <div class="choices" id="kinds" role="group" aria-label="What kind of ship is it?">
+            <button type="button">Cargo ship</button><button type="button">Tanker</button><button type="button">Tug</button><button type="button">Passenger ship</button>
+          </div>
+        </div>
+        <p class="answer" id="verdict" role="status">Time runs left to right. Low sounds are at the bottom.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="scene pair" id="air-picture-tracker">
+    <canvas class="sky" id="sky" role="img" aria-label="A radar picture showing aircraft tracks, their predicted positions and false signals"></canvas>
+    <noscript><img class="sky" src="images/air-tracks.jpg" width="1600" height="1029" alt="Aircraft tracks among false radar signals"></noscript>
+    <div class="wrap">
+    <div class="words">
+      <h3>Tracking aircraft on noisy radar</h3>
+      <p class="result"><b>10 times faster</b> than Dstl’s Stone Soup in my busiest test hour, with an error of 233 m against 244 m. Stone Soup did better in the two hardest radar settings.</p>
+      <p>Follows several aircraft at once from noisy simulated radar over real flights, predicts where each one will be, and runs live on Azure.</p>
+      <p><strong>Why it matters:</strong> It needs about 5 ms for each radar scan on half a processor, so it could run on a small computer beside the radar.</p>
+      <p><strong>My decision:</strong> I wanted a working system and not only a model. I added the live service on Azure, the version for a small computer and a log of 13 hazards.</p>
+      <div class="links"><a href="reports/air-picture-tracker.html">Decisions and what I learnt</a><a href="https://michaelforsyth2000.github.io/air-picture-tracker/">Replay map</a><a href="https://air-picture.kindhill-319e89c3.uksouth.azurecontainerapps.io/docs">Live API (up to 30 seconds to start)</a><a href="https://github.com/MichaelForsyth2000/air-picture-tracker">Code</a></div>
+    </div>
+    </div>
+    <div class="wrap try"><div>
+      <div class="controls" hidden>
+        <button type="button" id="play">Play</button>
+        <label><span>Time in the replay <output id="clock">8:00</output></span><input type="range" id="time" min="0" max="299" value="119"></label>
+      </div>
+      <p class="note">Faint dots are radar signals, many of them false. Lines are aircraft. Dashed circles are where I expect each one in 30 seconds. One is flagged at 9:00.</p>
+    </div></div>
+  </article>
+
+  <article class="scene pair flip" id="fea-stress-surrogate">
+    <div class="plate" id="plate" role="img" aria-label="Stress in a plate fixed at the left edge, with one hole"></div>
+    <div class="wrap">
+    <div class="words">
+      <h3>Predicting stress in metal parts</h3>
+      <p class="result"><b>17% <small>to</small> 5%</b> Error in the highest stress, before and after I added plate theory.</p>
+      <p>A graph neural network that predicts the full stress field in a bracket, built on 1,500 parts solved by my own finite element code.</p>
+      <p><strong>Why it matters:</strong> The highest stress decides whether a part is safe. The network checked 2,000 hole layouts in 75 seconds, then I checked the best 20 with full simulations.</p>
+      <p><strong>My decision:</strong> I could have stopped at flat plates. I took it to 3D brackets and then to 381 real jet engine brackets, where it got much harder.</p>
+      <div class="links"><a href="reports/fea-stress-surrogate.html">Decisions and what I learnt</a><a href="https://github.com/MichaelForsyth2000/fea-gnn-stress-surrogate">Code</a></div>
+    </div>
+    </div>
+    <div class="wrap try"><div>
+      <div class="controls" hidden>
+        <label><span>Move the hole</span><input type="range" id="hole-x" min="0" max="19" value="7"></label>
+        <label><span>Change its size</span><input type="range" id="hole-r" min="0" max="2" value="1"></label>
+      </div>
+      <p class="reading" id="reading" role="status">Highest stress at the hole: 94 MPa</p>
+      <p class="note">Every position was solved with my own finite element code. The plate is fixed on the left and pulled down on the right. Paler means more stress.</p>
+    </div></div>
+  </article>
+
+  <article class="scene" id="ml-for-machining">
+    <div class="wrap two">
+      <div class="words">
+        <h3>Predicting tool wear</h3>
+        <p>Predicts tool wear and cutting forces, and shows how far each prediction can be trusted on tools and materials it hasn’t seen.</p>
+      <p><strong>Why it matters:</strong> Sensors cost money and a count is free. It’s worth testing the simple way before paying for the complicated one.</p>
+      <p><strong>My decision:</strong> I turned down a large simulated dataset because I wanted real measurements. The force model was then tested on hundreds of real cuts in titanium and steel.</p>
+      <div class="links"><a href="reports/ml-for-machining.html">Decisions and what I learnt</a><a href="https://michaelforsyth2000.github.io/ML-machining-prediction/wear-check/">Live demo</a><a href="https://github.com/MichaelForsyth2000/ML-machining-prediction">Code</a></div>
+      </div>
+      <div class="compare">
+        <p class="result"><b>42% <small>less error</small></b> from counting the cuts than from 98 sensor measurements, on a cutting tool neither had seen.</p>
+        <div class="choices" id="tests" role="group" aria-label="Which tools to test on" hidden>
+          <button type="button" aria-pressed="false">Tools they had seen</button><button type="button" aria-pressed="true">A new tool</button>
+        </div>
+        <div id="wear" class="bars">
+        
+  <div class="bar key"><span>Counting the cuts</span><span><i style="--v:0.547"></i>16.4 µm</span></div>
+  <div class="bar"><span>98 sensor measurements</span><span><i style="--v:0.947"></i>28.4 µm</span></div>
+        </div>
+        <p class="answer" id="wear-text" role="status">On a new tool, the sensor model’s error nearly doubled. Counting the cuts was only 2 µm worse than before.</p>
+      </div>
+    </div>
+  </article>
+</section>
+
+<section class="wrap" id="reports">
+  <div class="head">
+    <h2>What I’ve learnt</h2>
+    <p>One short report for each project: the decisions behind it, what surprised me, what each step does and what it can’t do.</p>
+  </div>
+  <ul class="rows">
+    <li><a href="reports/acoustic-contact-triage.html"><h3>How you split the data matters</h3><p>Identifying ships by sound</p></a></li>
+    <li><a href="reports/air-picture-tracker.html"><h3>Break your own system on purpose</h3><p>Tracking aircraft on noisy radar</p></a></li>
+    <li><a href="reports/ml-for-machining.html"><h3>Try the simple thing first</h3><p>Predicting tool wear</p></a></li>
+    <li><a href="reports/fea-stress-surrogate.html"><h3>Reach for the physics first</h3><p>Predicting stress in metal parts</p></a></li>
+  </ul>
+</section>
+
+<section class="wrap ideas" id="future">
+  <div class="head">
+    <h2>Future projects</h2>
+    <p>I haven’t started these yet. Tell me which one you’d like to see first, or <a href="#contact">suggest another</a>.</p>
+  </div>
+  <ul>
+    <li><div><h3>Forecasting market swings</h3><p>A quant finance project. Predict how much a price will move, then test it on years the model hasn’t seen, with trading costs included.</p></div><a href="#contact" data-idea="Forecasting market swings" aria-label="I’d like to see this: Forecasting market swings">I’d like to see this</a></li>
+    <li><div><h3>Machining vibration</h3><p>Predict when a cut will start to chatter and spoil the part, before it happens.</p></div><a href="#contact" data-idea="Machining vibration" aria-label="I’d like to see this: Machining vibration">I’d like to see this</a></li>
+  </ul>
+</section>
+
+<section class="contact" id="contact">
+  <div class="view">
+    <img src="images/canyon.jpg" width="1600" height="1050" alt="Michael smiling at a viewpoint above a wide canyon at sunset" loading="lazy">
+    <div class="wrap head">
+      <h2>Get in touch</h2>
+      <p>I’m based in Oxfordshire. Write to me about working together, any of these projects, or one you’d like to see.</p>
+    </div>
+  </div>
+  <form class="wrap" id="form" action="mailto:michael.forsyth10@gmail.com" method="post" enctype="text/plain">
+    <div>
+      <label for="topic">What is it about?</label>
+      <select id="topic" name="topic">
+        <option>Working together</option>
+        <option>A project I’d like to see</option>
+        <option>Something else</option>
+      </select>
+      <label for="name">Your name</label>
+      <input id="name" name="name" autocomplete="name">
+    </div>
+    <div>
+      <label for="message">Your message</label>
+      <textarea id="message" name="message" rows="6" required></textarea>
+      <button class="button" type="submit">Write the email</button>
+      <p class="note" id="form-note" role="status">This opens your own email app with the message filled in, so you can check it and send it. You can also write to <a href="mailto:michael.forsyth10@gmail.com">michael.forsyth10@gmail.com</a> or find me on <a href="https://www.linkedin.com/in/michaelforsyth1/">LinkedIn</a>.</p>
+    </div>
+  </form>
+</section>
+</main>
+<footer class="wrap">
+  <div class="links"><a href="mailto:michael.forsyth10@gmail.com">michael.forsyth10@gmail.com</a><a href="https://www.linkedin.com/in/michaelforsyth1/">LinkedIn</a><a href="https://github.com/MichaelForsyth2000">GitHub</a><a href="Michael-Forsyth-CV.pdf">My CV</a><a href="agents.html">Efficiency agents</a></div>
+  <p class="note">Ship recordings: UniqueShip, Ocean Networks Canada, CC BY 4.0, made louder with the lowest rumble removed. Aircraft tracks: TrajAir, CMU AirLab, CC BY 4.0. Milling data: HMoTP, Shandong University. Map tiles © OpenStreetMap contributors. Typeface: Hanken Grotesk.</p>
+</footer>
+<script src="site.js"></script>
+<script src="data/replay.js"></script>
+<script src="data/stress.js"></script>
+<script src="home.js"></script>
+</body>
+</html>

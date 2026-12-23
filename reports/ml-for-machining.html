@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Predicting tool wear, Michael Forsyth</title>
+<meta name="description" content="On a cutting tool it hadn’t seen, my sensor model lost to simply counting the cuts. Predicts tool wear and cutting forces, and shows how far each prediction can be trusted on tools and materials it hasn’t seen.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://michaelforsyth2000.github.io/reports/ml-for-machining.html">
+<meta property="og:title" content="Predicting tool wear, Michael Forsyth">
+<meta property="og:description" content="On a cutting tool it hadn’t seen, my sensor model lost to simply counting the cuts. Predicts tool wear and cutting forces, and shows how far each prediction can be trusted on tools and materials it hasn’t seen.">
+<meta property="og:image" content="https://michaelforsyth2000.github.io/images/link-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../images/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="../images/icon-phone.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<button class="menu-button" type="button" popovertarget="menu">Menu</button>
+<nav class="menu" id="menu" popover aria-label="Main">
+  <div class="wrap">
+    <div>
+      <h2>Projects finished</h2>
+      <ul><li><a href="../index.html#acoustic-contact-triage">Identifying ships by sound</a></li><li><a href="../index.html#air-picture-tracker">Tracking aircraft on noisy radar</a></li><li><a href="../index.html#ml-for-machining">Predicting tool wear</a></li><li><a href="../index.html#fea-stress-surrogate">Predicting stress in metal parts</a></li></ul>
+    </div>
+    <div>
+      <h2>What I’ve learnt</h2>
+      <ul><li><a href="../reports/acoustic-contact-triage.html">How you split the data matters</a></li><li><a href="../reports/air-picture-tracker.html">Break your own system on purpose</a></li><li><a href="../reports/ml-for-machining.html">Try the simple thing first</a></li><li><a href="../reports/fea-stress-surrogate.html">Reach for the physics first</a></li></ul>
+    </div>
+    <div>
+      <h2>Michael</h2>
+      <ul><li><a href="../index.html#about">About me</a></li><li><a href="../Michael-Forsyth-CV.pdf">My CV (PDF)</a></li><li><a href="../index.html#future">Future projects</a></li><li><a href="../index.html#contact">Get in touch</a></li><li><a href="https://www.linkedin.com/in/michaelforsyth1/">LinkedIn</a></li><li><a href="https://github.com/MichaelForsyth2000">GitHub</a></li></ul>
+    </div>
+    <div>
+      <h2>Efficiency agents</h2>
+      <ul><li><a href="../agents.html">All the guides</a></li><li><a href="../agents/morning-brief.html">Morning brief</a></li><li><a href="../agents/inbox-helper.html">Inbox helper</a></li><li><a href="../agents/job-application-coach.html">Job application coach</a></li><li><a href="../agents/day-planner-in-python.html">Day planner in Python</a></li></ul>
+    </div>
+  </div>
+  <button class="close" type="button" popovertarget="menu" popovertargetaction="hide">Close</button>
+</nav>
+<header class="bar-top wrap"><a href="../index.html">Michael Forsyth</a></header>
+<main id="main">
+<div class="wrap">
+  <div class="top">
+    <h1>Predicting tool wear</h1>
+    <p class="finding">On a cutting tool it hadn’t seen, my sensor model lost to simply counting the cuts.</p>
+    <p>Predicts tool wear and cutting forces, and shows how far each prediction can be trusted on tools and materials it hasn’t seen.</p>
+    <p class="note">Called <code>ML-machining-prediction</code> on GitHub.</p>
+    <div class="links"><a href="https://michaelforsyth2000.github.io/ML-machining-prediction/wear-check/">Live demo</a><a href="https://github.com/MichaelForsyth2000/ML-machining-prediction">Code</a><a href="https://github.com/MichaelForsyth2000/ML-machining-prediction/blob/main/docs/report.md">Full report</a></div>
+  </div>
+  <figure class="output narrow plain-edge">
+    <img src="../images/wear-check-dark.jpg" width="1200" height="1170" alt="Tool wear check page showing an estimate of 258.5 micrometres and the advice to inspect the tool">
+    <figcaption>The wear check page, in dark colours. The estimate is under the limit but its range isn’t, so the page says to inspect the tool.</figcaption>
+  </figure>
+
+  <section class="split" id="why">
+    <h2>Why it matters</h2>
+    <div>
+      <p class="say">Sensors cost money and a count is free. It’s worth testing the simple way before paying for the complicated one.</p>
+    </div>
+  </section>
+
+  <section class="split" id="decisions">
+    <h2>Decisions, and why</h2>
+    <div>
+      <div class="lesson">
+        <h3>Real measurements where they exist</h3>
+        <p>I turned down a large simulated milling dataset. Generated data is only used where no real data could answer the question, and the README says so each time.</p>
+      </div>
+      <div class="lesson">
+        <h3>Find out where it stops working</h3>
+        <p>I wanted to know how fast the error grows on materials unlike the ones it trained on, so that became its own part of the project.</p>
+      </div>
+      <div class="lesson">
+        <h3>Keep one whole tool back for testing</h3>
+        <p>A workshop cares about the next tool. Mixing cuts from the same tool into both sides hides the problem.</p>
+      </div>
+      <div class="lesson">
+        <h3>Never give the model the cut count</h3>
+        <p>Wear rises with every cut, so the count would make any model look good and say nothing about the sensors. I used it as the score to beat.</p>
+      </div>
+      <div class="lesson">
+        <h3>An assistant that says no</h3>
+        <p>It estimates wear now and knows nothing about time. If you ask how many minutes a tool has left, it says it can’t tell you.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="split" id="learnt">
+    <h2>What I learnt</h2>
+    <div>
+      <div class="lesson">
+        <h3>Always try the simple thing first</h3>
+        <p>On a tool the models hadn’t seen, counting the cuts beat 98 sensor features and a neural network.</p>
+      </div>
+      <div class="lesson">
+        <h3>Use the network to correct the physics</h3>
+        <p>On its own, a neural network was up to 990% out on an unusual material. The same network correcting a known cutting-force law had a worst case of 24%.</p>
+      </div>
+      <div class="lesson">
+        <h3>Plot the errors before explaining them</h3>
+        <p>I assumed each new tool was just offset from the others. The plot showed errors jumping in blocks of about 10 cuts on every tool, which pointed to the workpiece instead.</p>
+      </div>
+      <div class="lesson">
+        <h3>A confident answer can be stuck, not right</h3>
+        <p>One estimate looked very certain because it was pressed against the edge of its allowed range. The model was missing a force. Adding it cut the error on titanium’s feed force from 47% to 8.6%.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="split" id="result">
+    <h2>The result</h2>
+    <div>
+      <h3>Tool wear error, on tools it had and hadn’t seen</h3>
+      <figure>
+<div class="bars">
+  <div class="bar"><span>Sensors, random split</span><span><i style="--v:0.560"></i>15.9 µm</span></div>
+  <div class="bar"><span>Sensors, unseen tool</span><span><i style="--v:1.000"></i>28.4 µm</span></div>
+  <div class="bar key"><span>Counting cuts, unseen tool</span><span><i style="--v:0.577"></i>16.4 µm</span></div>
+</div>
+<figcaption>RMSE of ridge regression on 98 sensor features, next to simply counting the cuts. Three real tools, 300 cuts.</figcaption>
+</figure>
+    </div>
+  </section>
+
+  <section class="split" id="steps">
+    <h2>What each step does</h2>
+    <details>
+    <summary>Show the 10 steps and their files</summary>
+    <ol class="steps">
+      <li><div>
+        <h3>Prepare the data</h3>
+        <p>Checks the milling recordings and loads the wear measurements next to each cut.</p>
+        <p class="files"><code>scripts/prepare_data.py</code>, <code>src/ml_machining/data.py</code></p>
+      </div></li>
+      <li><div>
+        <h3>Turn signals into features</h3>
+        <p>Measures 98 things about each cut’s forces and vibration.</p>
+        <p class="files"><code>features.py</code></p>
+      </div></li>
+      <li><div>
+        <h3>Test on an unseen tool</h3>
+        <p>Compares a random split with holding out one whole tool at a time.</p>
+        <p class="files"><code>models.py</code>, <code>scripts/run_baselines.py</code></p>
+      </div></li>
+      <li><div>
+        <h3>Try a neural network on raw signals</h3>
+        <p>Checks whether a network finds something my features missed. It didn’t.</p>
+        <p class="files"><code>cnn.py</code></p>
+      </div></li>
+      <li><div>
+        <h3>Add honest ranges</h3>
+        <p>Puts a 90% range around each estimate, calibrated tool by tool.</p>
+        <p class="files"><code>conformal.py</code></p>
+      </div></li>
+      <li><div>
+        <h3>Put it in front of a user</h3>
+        <p>A web service and an upload page that says within limit, inspect or replace.</p>
+        <p class="files"><code>api.py</code>, <code>web_page.py</code></p>
+      </div></li>
+      <li><div>
+        <h3>Add a maintenance assistant</h3>
+        <p>Answers questions by calling the service. It passed 40 of 42 test questions.</p>
+        <p class="files"><code>assistant.py</code>, <code>evaluation.py</code></p>
+      </div></li>
+      <li><div>
+        <h3>Predict cutting forces</h3>
+        <p>Learns only what a known force law gets wrong, then tests it on new materials.</p>
+        <p class="files"><code>kienzle.py</code>, <code>force_models.py</code></p>
+      </div></li>
+      <li><div>
+        <h3>Go outside the training data</h3>
+        <p>Measures how the error grows with distance from what the model has seen.</p>
+        <p class="files"><code>extrapolation.py</code>, <code>oxley.py</code></p>
+      </div></li>
+      <li><div>
+        <h3>Work backwards to the material</h3>
+        <p>Uses measured forces to estimate a metal’s properties, with error bars.</p>
+        <p class="files"><code>inverse.py</code></p>
+      </div></li>
+    </ol>
+    </details>
+  </section>
+
+  <section class="split" id="limits">
+    <h2>What it can’t do</h2>
+    <div>
+      <ul class="plain">
+        <li>The tool wear results come from only three tools.</li>
+        <li>The training materials for the force model are synthetic. It helped on real titanium and slightly hurt on real steel.</li>
+        <li>The wear page estimates wear now. It doesn’t forecast it.</li>
+      </ul>
+      <div class="links"><a href="fea-stress-surrogate.html">Next report: Predicting stress in metal parts</a></div>
+    </div>
+  </section>
+</div>
+</main>
+<footer class="wrap">
+  <div class="links"><a href="mailto:michael.forsyth10@gmail.com">michael.forsyth10@gmail.com</a><a href="https://www.linkedin.com/in/michaelforsyth1/">LinkedIn</a><a href="https://github.com/MichaelForsyth2000">GitHub</a><a href="../Michael-Forsyth-CV.pdf">My CV</a><a href="../agents.html">Efficiency agents</a></div>
+  <p class="note">Ship recordings: UniqueShip, Ocean Networks Canada, CC BY 4.0, made louder with the lowest rumble removed. Aircraft tracks: TrajAir, CMU AirLab, CC BY 4.0. Milling data: HMoTP, Shandong University. Map tiles © OpenStreetMap contributors. Typeface: Hanken Grotesk.</p>
+</footer>
+<script src="../site.js"></script>
+</body>
+</html>
