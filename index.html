@@ -90,7 +90,8 @@
       <p>A system that listens to underwater recordings, suggests what kind of vessel is there, and puts the ones it is most likely to get wrong in front of a person first.</p>
       <p><strong>Why it matters:</strong> A person can’t listen to everything. With time to check 30% of the contacts, listening in this order reaches 46% of the mistakes instead of 30%.</p>
       <p><strong>My decision:</strong> I wanted a language model of my own in this project. I fine-tuned a small one on my MacBook, so the reports can be written with no internet.</p>
-      <div class="links"><a href="reports/acoustic-contact-triage.html">Decisions and what I learnt</a><a href="https://github.com/MichaelForsyth2000/acoustic-contact-triage">Code</a></div>
+      <p><strong>Skills:</strong> Signal processing, PyTorch, transfer learning, fine-tuning a language model, testing AI output, and Streamlit.</p>
+      <div class="links"><a href="reports/acoustic-contact-triage.html">Decisions, lessons and skills</a><a href="https://github.com/MichaelForsyth2000/acoustic-contact-triage">Code</a></div>
       </div>
     </div>
     <div class="game" id="listen">
@@ -122,7 +123,8 @@
       <p>Follows several aircraft at once from noisy simulated radar over real flights, predicts where each one will be, and runs live on Azure.</p>
       <p><strong>Why it matters:</strong> It needs about 5 ms for each radar scan on half a processor, so it could run on a small computer beside the radar.</p>
       <p><strong>My decision:</strong> I wanted a working system and not only a model. I added the live service on Azure, the version for a small computer and a log of 13 hazards.</p>
-      <div class="links"><a href="reports/air-picture-tracker.html">Decisions and what I learnt</a><a href="https://michaelforsyth2000.github.io/air-picture-tracker/">Replay map</a><a href="https://air-picture.kindhill-319e89c3.uksouth.azurecontainerapps.io/docs">Live API (up to 30 seconds to start)</a><a href="https://github.com/MichaelForsyth2000/air-picture-tracker">Code</a></div>
+      <p><strong>Skills:</strong> Kalman filters, conformal prediction, FastAPI, Docker, Azure, and an AI assistant that cites its sources.</p>
+      <div class="links"><a href="reports/air-picture-tracker.html">Decisions, lessons and skills</a><a href="https://michaelforsyth2000.github.io/air-picture-tracker/">Replay map</a><a href="https://air-picture.kindhill-319e89c3.uksouth.azurecontainerapps.io/docs">Live API (up to 30 seconds to start)</a><a href="https://github.com/MichaelForsyth2000/air-picture-tracker">Code</a></div>
     </div>
     </div>
     <div class="wrap try"><div>
@@ -143,7 +145,8 @@
       <p>A graph neural network that predicts the full stress field in a bracket, built on 1,500 parts solved by my own finite element code.</p>
       <p><strong>Why it matters:</strong> The highest stress decides whether a part is safe. The network checked 2,000 hole layouts in 75 seconds, then I checked the best 20 with full simulations.</p>
       <p><strong>My decision:</strong> I could have stopped at flat plates. I took it to 3D brackets and then to 381 real jet engine brackets, where it got much harder.</p>
-      <div class="links"><a href="reports/fea-stress-surrogate.html">Decisions and what I learnt</a><a href="https://github.com/MichaelForsyth2000/fea-gnn-stress-surrogate">Code</a></div>
+      <p><strong>Skills:</strong> Finite element analysis in Python, graph neural networks, combining physics with ML, and topology optimisation.</p>
+      <div class="links"><a href="reports/fea-stress-surrogate.html">Decisions, lessons and skills</a><a href="https://github.com/MichaelForsyth2000/fea-gnn-stress-surrogate">Code</a></div>
     </div>
     </div>
     <div class="wrap try"><div>
@@ -163,7 +166,8 @@
         <p>Predicts tool wear and cutting forces, and shows how far each prediction can be trusted on tools and materials it hasn’t seen.</p>
       <p><strong>Why it matters:</strong> Sensors cost money and a count is free. It’s worth testing the simple way before paying for the complicated one.</p>
       <p><strong>My decision:</strong> I turned down a large simulated dataset because I wanted real measurements. The force model was then tested on hundreds of real cuts in titanium and steel.</p>
-      <div class="links"><a href="reports/ml-for-machining.html">Decisions and what I learnt</a><a href="https://michaelforsyth2000.github.io/ML-machining-prediction/wear-check/">Live demo</a><a href="https://github.com/MichaelForsyth2000/ML-machining-prediction">Code</a></div>
+      <p><strong>Skills:</strong> Signal processing, scikit-learn, PyTorch, cutting force physics, Bayesian inference, FastAPI and Docker.</p>
+      <div class="links"><a href="reports/ml-for-machining.html">Decisions, lessons and skills</a><a href="https://michaelforsyth2000.github.io/ML-machining-prediction/wear-check/">Live demo</a><a href="https://github.com/MichaelForsyth2000/ML-machining-prediction">Code</a></div>
       </div>
       <div class="compare">
         <p class="result"><b>42% <small>less error</small></b> from counting the cuts than from 98 sensor measurements, on a cutting tool neither had seen.</p>
@@ -184,7 +188,7 @@
 <section class="wrap" id="reports">
   <div class="head">
     <h2>What I’ve learnt</h2>
-    <p>One short report for each project: the decisions behind it, what surprised me, what each step does and what it can’t do.</p>
+    <p>One short report for each project: the decisions behind it, what surprised me, the skills I used, what each step does and what it can’t do.</p>
   </div>
   <ul class="rows">
     <li><a href="reports/acoustic-contact-triage.html"><h3>How you split the data matters</h3><p>Identifying ships by sound</p></a></li>
