@@ -23,12 +23,12 @@
 <nav class="menu" id="menu" popover aria-label="Main">
   <div class="wrap">
     <div>
-      <h2>Projects finished</h2>
-      <ul><li><a href="../index.html#acoustic-contact-triage">Identifying ships by sound</a></li><li><a href="../index.html#air-picture-tracker">Tracking aircraft on noisy radar</a></li><li><a href="../index.html#ml-for-machining">Predicting tool wear</a></li><li><a href="../index.html#fea-stress-surrogate">Predicting stress in metal parts</a></li></ul>
+      <h2>Projects</h2>
+      <ul><li><a href="../index.html#acoustic-contact-triage">Identifying ships by sound</a></li><li><a href="../index.html#air-picture-tracker">Tracking aircraft on noisy radar</a></li><li><a href="../index.html#aero-design-copilot">Finding shapes with less drag</a></li><li><a href="../index.html#fea-stress-surrogate">Predicting stress in metal parts</a></li><li><a href="../index.html#ml-for-machining">Predicting tool wear</a></li></ul>
     </div>
     <div>
       <h2>What I’ve learnt</h2>
-      <ul><li><a href="../reports/acoustic-contact-triage.html">How you split the data matters</a></li><li><a href="../reports/air-picture-tracker.html">Break your own system on purpose</a></li><li><a href="../reports/ml-for-machining.html">Try the simple thing first</a></li><li><a href="../reports/fea-stress-surrogate.html">Reach for the physics first</a></li></ul>
+      <ul><li><a href="../reports/acoustic-contact-triage.html">Accuracy fell from 75% to 61.5% on unseen ships</a></li><li><a href="../reports/air-picture-tracker.html">Breaking my own system found two bugs</a></li><li><a href="../reports/aero-design-copilot.html">The simulation found more drag than the model did</a></li><li><a href="../reports/fea-stress-surrogate.html">Plate theory cut the error from 17% to 5%</a></li><li><a href="../reports/ml-for-machining.html">Counting the cuts beat 98 sensor measurements</a></li></ul>
     </div>
     <div>
       <h2>Michael</h2>
@@ -93,8 +93,8 @@
     <h2>What I learnt</h2>
     <div>
       <div class="lesson">
-        <h3>Always try the simple thing first</h3>
-        <p>On a tool the models hadn’t seen, counting the cuts beat 98 sensor features and a neural network.</p>
+        <h3>Counting the cuts beat 98 sensor measurements</h3>
+        <p>On a tool the models hadn’t seen, counting them had a lower error than the sensor model and a neural network.</p>
       </div>
       <div class="lesson">
         <h3>Use the network to correct the physics</h3>
@@ -105,7 +105,7 @@
         <p>I assumed each new tool was just offset from the others. The plot showed errors jumping in blocks of about 10 cuts on every tool, which pointed to the workpiece instead.</p>
       </div>
       <div class="lesson">
-        <h3>A confident answer can be stuck, not right</h3>
+        <h3>One confident estimate was stuck at its limit</h3>
         <p>One estimate looked very certain because it was pressed against the edge of its allowed range. The model was missing a force. Adding it cut the error on titanium’s feed force from 47% to 8.6%.</p>
       </div>
     </div>
@@ -178,7 +178,7 @@
         <p class="files"><code>cnn.py</code></p>
       </div></li>
       <li><div>
-        <h3>Add honest ranges</h3>
+        <h3>Add error ranges</h3>
         <p>Puts a 90% range around each estimate, calibrated tool by tool.</p>
         <p class="files"><code>conformal.py</code></p>
       </div></li>
@@ -219,15 +219,15 @@
         <li>The training materials for the force model are synthetic. It helped on real titanium and slightly hurt on real steel.</li>
         <li>The wear page estimates wear now. It doesn’t forecast it.</li>
       </ul>
-      <div class="links"><a href="fea-stress-surrogate.html">Next report: Predicting stress in metal parts</a></div>
+      <div class="links"><a href="acoustic-contact-triage.html">Next report: Identifying ships by sound</a></div>
     </div>
   </section>
 </div>
 </main>
-<footer class="wrap">
+<footer><div class="wrap">
   <div class="links"><a href="mailto:michael.forsyth10@gmail.com">michael.forsyth10@gmail.com</a><a href="https://www.linkedin.com/in/michaelforsyth1/">LinkedIn</a><a href="https://github.com/MichaelForsyth2000">GitHub</a><a href="../Michael-Forsyth-CV.pdf">My CV</a><a href="../agents.html">Efficiency agents</a></div>
-  <p class="note">Ship recordings: UniqueShip, Ocean Networks Canada, CC BY 4.0, made louder with the lowest rumble removed. Aircraft tracks: TrajAir, CMU AirLab, CC BY 4.0. Milling data: HMoTP, Shandong University. Map tiles © OpenStreetMap contributors. Typeface: Hanken Grotesk.</p>
-</footer>
+  <p class="note">Ship recordings: UniqueShip, Ocean Networks Canada, CC BY 4.0, made louder with the lowest rumble removed. Aircraft tracks: TrajAir, CMU AirLab, CC BY 4.0. Milling data: HMoTP, Shandong University. Car simulations: AhmedML, Ashton and others, CC BY-SA 4.0. Map tiles © OpenStreetMap contributors. Typefaces: Newsreader and Archivo.</p>
+</div></footer>
 <script src="../site.js"></script>
 </body>
 </html>

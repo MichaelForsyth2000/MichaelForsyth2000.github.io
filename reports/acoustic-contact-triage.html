@@ -23,12 +23,12 @@
 <nav class="menu" id="menu" popover aria-label="Main">
   <div class="wrap">
     <div>
-      <h2>Projects finished</h2>
-      <ul><li><a href="../index.html#acoustic-contact-triage">Identifying ships by sound</a></li><li><a href="../index.html#air-picture-tracker">Tracking aircraft on noisy radar</a></li><li><a href="../index.html#ml-for-machining">Predicting tool wear</a></li><li><a href="../index.html#fea-stress-surrogate">Predicting stress in metal parts</a></li></ul>
+      <h2>Projects</h2>
+      <ul><li><a href="../index.html#acoustic-contact-triage">Identifying ships by sound</a></li><li><a href="../index.html#air-picture-tracker">Tracking aircraft on noisy radar</a></li><li><a href="../index.html#aero-design-copilot">Finding shapes with less drag</a></li><li><a href="../index.html#fea-stress-surrogate">Predicting stress in metal parts</a></li><li><a href="../index.html#ml-for-machining">Predicting tool wear</a></li></ul>
     </div>
     <div>
       <h2>What I’ve learnt</h2>
-      <ul><li><a href="../reports/acoustic-contact-triage.html">How you split the data matters</a></li><li><a href="../reports/air-picture-tracker.html">Break your own system on purpose</a></li><li><a href="../reports/ml-for-machining.html">Try the simple thing first</a></li><li><a href="../reports/fea-stress-surrogate.html">Reach for the physics first</a></li></ul>
+      <ul><li><a href="../reports/acoustic-contact-triage.html">Accuracy fell from 75% to 61.5% on unseen ships</a></li><li><a href="../reports/air-picture-tracker.html">Breaking my own system found two bugs</a></li><li><a href="../reports/aero-design-copilot.html">The simulation found more drag than the model did</a></li><li><a href="../reports/fea-stress-surrogate.html">Plate theory cut the error from 17% to 5%</a></li><li><a href="../reports/ml-for-machining.html">Counting the cuts beat 98 sensor measurements</a></li></ul>
     </div>
     <div>
       <h2>Michael</h2>
@@ -68,7 +68,7 @@
     <div>
       <div class="lesson">
         <h3>A language model of my own</h3>
-        <p>I wanted one in this project, not only calls to Claude. I fine-tuned a small open model on my MacBook, so the reports can be written with no internet.</p>
+        <p>I fine-tuned a small open model on my MacBook, so the reports can be written with no internet.</p>
       </div>
       <div class="lesson">
         <h3>A dataset I could check and share</h3>
@@ -93,7 +93,7 @@
     <h2>What I learnt</h2>
     <div>
       <div class="lesson">
-        <h3>How you split the data matters more than the model</h3>
+        <h3>Accuracy fell from 75% to 61.5% on unseen ships</h3>
         <p>My first model scored 75% when I split the clips at random and 61.5% on ships it had never heard. Most of that drop came from separating clips recorded on the same day. A model can learn that day’s weather and background instead of the ship. After this I only trusted results on ships it had never heard.</p>
       </div>
       <div class="lesson">
@@ -101,12 +101,12 @@
         <p>I built short lists meant to hold the right answer 90% of the time. The average looked fine, but passenger ships only got 76%. Setting a separate cutoff for each kind of vessel brought them all to about 90%.</p>
       </div>
       <div class="lesson">
-        <h3>Checks need checking too</h3>
-        <p>On the first full run, only 12% of the AI-written reports passed my number check. The mistake was in my check. Once I fixed it, 38 of 40 passed every check.</p>
+        <h3>The mistake was in my own check</h3>
+        <p>On the first full run, only 12% of the AI-written reports passed my number check. Once I fixed the check, 38 of 40 passed every check.</p>
       </div>
       <div class="lesson">
         <h3>A small model can do a narrow job well</h3>
-        <p>I fine-tuned a small open model on my MacBook so reports could be written with no internet. Reports passing every check went from 5 of 40 to 39 of 40, but only after I moved the hard comparison into code.</p>
+        <p>With fine-tuning, reports passing every check went from 5 of 40 to 39 of 40, but only after I moved the hard comparison into code.</p>
       </div>
     </div>
   </section>
@@ -168,7 +168,7 @@
         <p class="files"><code>src/acoustic_triage/features.py</code></p>
       </div></li>
       <li><div>
-        <h3>Test it honestly</h3>
+        <h3>Test it on ships it has never heard</h3>
         <p>Splits the clips three ways and scores simple models on each, to see what happens on a ship it has never heard.</p>
         <p class="files"><code>splits.py</code>, <code>baselines.py</code></p>
       </div></li>
@@ -239,10 +239,10 @@
   </section>
 </div>
 </main>
-<footer class="wrap">
+<footer><div class="wrap">
   <div class="links"><a href="mailto:michael.forsyth10@gmail.com">michael.forsyth10@gmail.com</a><a href="https://www.linkedin.com/in/michaelforsyth1/">LinkedIn</a><a href="https://github.com/MichaelForsyth2000">GitHub</a><a href="../Michael-Forsyth-CV.pdf">My CV</a><a href="../agents.html">Efficiency agents</a></div>
-  <p class="note">Ship recordings: UniqueShip, Ocean Networks Canada, CC BY 4.0, made louder with the lowest rumble removed. Aircraft tracks: TrajAir, CMU AirLab, CC BY 4.0. Milling data: HMoTP, Shandong University. Map tiles © OpenStreetMap contributors. Typeface: Hanken Grotesk.</p>
-</footer>
+  <p class="note">Ship recordings: UniqueShip, Ocean Networks Canada, CC BY 4.0, made louder with the lowest rumble removed. Aircraft tracks: TrajAir, CMU AirLab, CC BY 4.0. Milling data: HMoTP, Shandong University. Car simulations: AhmedML, Ashton and others, CC BY-SA 4.0. Map tiles © OpenStreetMap contributors. Typefaces: Newsreader and Archivo.</p>
+</div></footer>
 <script src="../site.js"></script>
 </body>
 </html>

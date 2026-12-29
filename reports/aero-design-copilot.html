@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finding shapes with less drag, Michael Forsyth</title>
+<meta name="description" content="The redesigned wing has half the drag of the one I started from, with the same lift. Friction is left out. Predicts the air pushing on a simple car body, says how sure it is, and searches for cars and wings with less drag.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://michaelforsyth2000.github.io/reports/aero-design-copilot.html">
+<meta property="og:title" content="Finding shapes with less drag, Michael Forsyth">
+<meta property="og:description" content="The redesigned wing has half the drag of the one I started from, with the same lift. Friction is left out. Predicts the air pushing on a simple car body, says how sure it is, and searches for cars and wings with less drag.">
+<meta property="og:image" content="https://michaelforsyth2000.github.io/images/link-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../images/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="../images/icon-phone.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<button class="menu-button" type="button" popovertarget="menu">Menu</button>
+<nav class="menu" id="menu" popover aria-label="Main">
+  <div class="wrap">
+    <div>
+      <h2>Projects</h2>
+      <ul><li><a href="../index.html#acoustic-contact-triage">Identifying ships by sound</a></li><li><a href="../index.html#air-picture-tracker">Tracking aircraft on noisy radar</a></li><li><a href="../index.html#aero-design-copilot">Finding shapes with less drag</a></li><li><a href="../index.html#fea-stress-surrogate">Predicting stress in metal parts</a></li><li><a href="../index.html#ml-for-machining">Predicting tool wear</a></li></ul>
+    </div>
+    <div>
+      <h2>What I’ve learnt</h2>
+      <ul><li><a href="../reports/acoustic-contact-triage.html">Accuracy fell from 75% to 61.5% on unseen ships</a></li><li><a href="../reports/air-picture-tracker.html">Breaking my own system found two bugs</a></li><li><a href="../reports/aero-design-copilot.html">The simulation found more drag than the model did</a></li><li><a href="../reports/fea-stress-surrogate.html">Plate theory cut the error from 17% to 5%</a></li><li><a href="../reports/ml-for-machining.html">Counting the cuts beat 98 sensor measurements</a></li></ul>
+    </div>
+    <div>
+      <h2>Michael</h2>
+      <ul><li><a href="../index.html#about">About me</a></li><li><a href="../Michael-Forsyth-CV.pdf">My CV (PDF)</a></li><li><a href="../index.html#future">Future projects</a></li><li><a href="../index.html#contact">Get in touch</a></li><li><a href="https://www.linkedin.com/in/michaelforsyth1/">LinkedIn</a></li><li><a href="https://github.com/MichaelForsyth2000">GitHub</a></li></ul>
+    </div>
+    <div>
+      <h2>Efficiency agents</h2>
+      <ul><li><a href="../agents.html">All the guides</a></li><li><a href="../agents/morning-brief.html">Morning brief</a></li><li><a href="../agents/inbox-helper.html">Inbox helper</a></li><li><a href="../agents/job-application-coach.html">Job application coach</a></li><li><a href="../agents/day-planner-in-python.html">Day planner in Python</a></li></ul>
+    </div>
+  </div>
+  <button class="close" type="button" popovertarget="menu" popovertargetaction="hide">Close</button>
+</nav>
+<header class="bar-top wrap"><a href="../index.html">Michael Forsyth</a></header>
+<main id="main">
+<div class="wrap">
+  <div class="top">
+    <h1>Finding shapes with less drag</h1>
+    <p class="finding">The redesigned wing has half the drag of the one I started from, with the same lift. Friction is left out.</p>
+    <p>Predicts the air pushing on a simple car body, says how sure it is, and searches for cars and wings with less drag.</p>
+    <p class="note">Called <code>aero-design-copilot</code> on GitHub.</p>
+    <div class="links"><a href="#video">Watch the video</a><a href="https://michaelforsyth2000.github.io/aero-design-copilot/">Try it on cars</a><a href="https://michaelforsyth2000.github.io/aero-design-copilot/#wing">See the wings</a><a href="https://github.com/MichaelForsyth2000/aero-design-copilot">Code</a><a href="https://github.com/MichaelForsyth2000/aero-design-copilot/blob/main/docs/report.md">Full report</a></div>
+  </div>
+  <figure class="output">
+    <img src="../images/two-wings.jpg" width="1600" height="360" class="melt" alt="Two aircraft wings seen from above. The starting wing has a sudden dark edge along it and the redesigned wing does not">
+    <figcaption>The starting wing on the left and the redesigned one on the right. Paler means the air pulls harder. The sudden edge on the starting wing is a shock wave, which adds drag.</figcaption>
+  </figure>
+
+  <figure class="film" id="video">
+    <video controls muted playsinline preload="none" width="1440" height="900" poster="../images/aero-video.jpg" aria-describedby="film-words"><source src="../videos/aero-design-copilot.mp4" type="video/mp4"></video>
+    <figcaption id="film-words">A car is reshaped with sliders and its predicted drag falls, then one click searches for a car with less drag. That car is a prediction and hasn’t been simulated. Smoke-like lines show the air moving around a similar car that has been. Then a search, sped up here, tries 25 wings one at a time and finishes on one with about half the drag of the plain wing, with friction left out. There is no sound.</figcaption>
+  </figure>
+
+  <section class="split" id="why">
+    <h2>Why it matters</h2>
+    <div>
+      <p class="say">Each flow simulation takes time, so a model that picks the right few to run is useful. But a search for low drag can be fooled by the model’s own mistakes. I wanted to know how far to trust it.</p>
+    </div>
+  </section>
+
+  <section class="split" id="decisions">
+    <h2>Decisions, and why</h2>
+    <div>
+      <div class="lesson">
+        <h3>Hide the best designs from the model</h3>
+        <p>I kept the 100 lowest-drag cars out of training, then asked it to find low-drag cars. That is the job a designer would give it, and the place where models tend to fail.</p>
+      </div>
+      <div class="lesson">
+        <h3>Use the simple model for drag</h3>
+        <p>The 3D neural network matched it on ordinary cars. On the hidden low-drag cars the network couldn’t put them in order at all, so it only draws the pressure on the surface.</p>
+      </div>
+      <div class="lesson">
+        <h3>Fix the lift, the outline and the thickness</h3>
+        <p>Less of any of these is an easy way to cut drag, and it makes a worse wing. Only the twist and the shape of the section may change.</p>
+      </div>
+      <div class="lesson">
+        <h3>Check the simulation against a wind tunnel</h3>
+        <p>Before any wing of my own, I simulated the ONERA M6, a wing with published measurements. The pressures were close, with the shock wave slightly too far back near the middle of the aircraft.</p>
+      </div>
+      <div class="lesson">
+        <h3>Make the assistant prove its numbers</h3>
+        <p>You can ask for a car in plain English. Claude has to call my models for every figure, and a check looks up each number it writes. It got 31 of 32 test questions right.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="split" id="learnt">
+    <h2>What I learnt</h2>
+    <div>
+      <div class="lesson">
+        <h3>The simulation found more drag than the model did</h3>
+        <p>For the first wing it designed, the model predicted 74 counts of drag and the simulation said 79. That was near the top of the range the model gave, 69 to 79. A winner needs simulating before you trust it.</p>
+      </div>
+      <div class="lesson">
+        <h3>An older method can match the AI</h3>
+        <p>The adjoint method works out which way is downhill for every design number at once. It got below 80 counts from all three starting wings, and the AI search did so from two of its three. It also took about half the computing time, so for one wing I’d use the adjoint.</p>
+      </div>
+      <div class="lesson">
+        <h3>Count the simulations it learnt from</h3>
+        <p>A prediction takes under a millisecond, but the model needed 140 simulated wings first. It only saves time once you check more designs than that.</p>
+      </div>
+      <div class="lesson">
+        <h3>Trust the difference more than the number</h3>
+        <p>Two ways of calculating the flow put the starting wing at 160 and 170 counts. They agreed much better on the saving, at 52% and 50%.</p>
+      </div>
+      <div class="lesson">
+        <h3>My ranges failed on high-drag cars</h3>
+        <p>My ranges aim to hold the true drag 90% of the time. They managed 94% on random cars, but only 43% on the highest-drag cars, so I say so on the page.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="split" id="skills">
+    <h2>Skills in this project</h2>
+    <div>
+      <div class="lesson">
+        <h3>Computational fluid dynamics</h3>
+        <p>Running SU2 in Docker, building my own wing mesh, and checking how fine it has to be.</p>
+      </div>
+      <div class="lesson">
+        <h3>Design optimisation</h3>
+        <p>Bayesian optimisation, where the model picks the next wing to simulate, and the adjoint method.</p>
+      </div>
+      <div class="lesson">
+        <h3>Machine learning</h3>
+        <p>Gaussian processes, conformal prediction, and a transformer-style network in PyTorch that reads a 3D surface.</p>
+      </div>
+      <div class="lesson">
+        <h3>Building the tool</h3>
+        <p>A React and TypeScript dashboard, with models that run in your browser, and a FastAPI version for my own computer.</p>
+      </div>
+      <div class="lesson">
+        <h3>Working with CAD files</h3>
+        <p>Opening your own STL file, and saving a design as STL or STEP.</p>
+      </div>
+      <div class="lesson">
+        <h3>Running it for other people</h3>
+        <p>A private version in Docker with a password, simulations on a second computer, and automatic checks on every push.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="split" id="result">
+    <h2>The result</h2>
+    <div>
+      <h3>Drag of the wing before friction</h3>
+      <figure>
+<div class="bars">
+  <div class="bar"><span>Starting wing</span><span><i style="--v:1.000"></i>159.6 counts</span></div>
+  <div class="bar key"><span>Redesigned by the AI search</span><span><i style="--v:0.484"></i>77.2 counts</span></div>
+  <div class="bar key"><span>Redesigned by the adjoint method</span><span><i style="--v:0.485"></i>77.4 counts</span></div>
+</div>
+<figcaption>All three make the same lift at 78% of the speed of sound. One count is 0.0001 of drag coefficient. The starting wing is a plain one with no twist, so there was a lot to gain.</figcaption>
+</figure>
+      <p>I also had the model guess the drag of 8 new wings before I simulated them. It was 1.8 counts off on average, and 7 of the 8 were inside its range.</p>
+      <p>On cars, the typical error in the drag coefficient was 0.010 on 50 cars it hadn’t seen. With the 100 lowest-drag cars hidden, it picked one within 0.01 of the best in 7 of 9 searches.</p>
+    </div>
+  </section>
+
+  <section class="split" id="steps">
+    <h2>What each step does</h2>
+    <details>
+    <summary>Show the 16 steps and their files</summary>
+    <ol class="steps">
+      <li><div>
+        <h3>Get the car simulations</h3>
+        <p>Downloads about 500 cars from the public AhmedML set.</p>
+        <p class="files"><code>scripts/download_cars.py</code></p>
+      </div></li>
+      <li><div>
+        <h3>Build a car from six numbers</h3>
+        <p>Rebuilds each car’s 3D shape from its sizes, so a slider can change it.</p>
+        <p class="files"><code>shape.py</code></p>
+      </div></li>
+      <li><div>
+        <h3>Set a score to beat</h3>
+        <p>Trains simple models that only see the sizes.</p>
+        <p class="files"><code>simple_models.py</code></p>
+      </div></li>
+      <li><div>
+        <h3>Train the 3D network</h3>
+        <p>Reads the whole surface and predicts the pressure on it.</p>
+        <p class="files"><code>network.py</code>, <code>training.py</code></p>
+      </div></li>
+      <li><div>
+        <h3>Say how sure it is</h3>
+        <p>Puts a range around each prediction and warns about unusual shapes.</p>
+        <p class="files"><code>trust.py</code></p>
+      </div></li>
+      <li><div>
+        <h3>Search for a better car</h3>
+        <p>Keeps the space inside and looks for the least drag.</p>
+        <p class="files"><code>optimise.py</code></p>
+      </div></li>
+      <li><div>
+        <h3>Check the flow solver</h3>
+        <p>Compares SU2 with wind tunnel measurements.</p>
+        <p class="files"><code>su2.py</code>, <code>scripts/check_su2.py</code></p>
+      </div></li>
+      <li><div>
+        <h3>Mesh my own wing</h3>
+        <p>Builds the mesh by formula and tests how fine it must be.</p>
+        <p class="files"><code>wing.py</code>, <code>scripts/check_mesh.py</code></p>
+      </div></li>
+      <li><div>
+        <h3>Let the model choose each wing</h3>
+        <p>Simulates a wing, learns from it and picks the next one.</p>
+        <p class="files"><code>wing_search.py</code>, <code>scripts/smart_search.py</code></p>
+      </div></li>
+      <li><div>
+        <h3>Compare it with the adjoint method</h3>
+        <p>Runs both from three starts and counts the computing time.</p>
+        <p class="files"><code>adjoint.py</code>, <code>scripts/compare_adjoint.py</code></p>
+      </div></li>
+      <li><div>
+        <h3>Ask in plain English</h3>
+        <p>Lets Claude use the models, and checks every number it writes.</p>
+        <p class="files"><code>copilot.py</code>, <code>scripts/check_copilot.py</code></p>
+      </div></li>
+      <li><div>
+        <h3>Put it online</h3>
+        <p>Runs the car models in your browser, with no server behind them.</p>
+        <p class="files"><code>dashboard/</code></p>
+      </div></li>
+      <li><div>
+        <h3>Test it on your own simulations</h3>
+        <p>Takes a table of designs, hides some in four ways, and answers yes, partly or not yet.</p>
+        <p class="files"><code>own_data.py</code>, <code>scripts/train_on_your_data.py</code></p>
+      </div></li>
+      <li><div>
+        <h3>Work out what the AI costs</h3>
+        <p>Counts the simulations it learnt from, as well as the predictions.</p>
+        <p class="files"><code>cost.py</code>, <code>scripts/compare_cost.py</code></p>
+      </div></li>
+      <li><div>
+        <h3>Package it with Docker</h3>
+        <p>Runs the private version with a password, and sends simulations to another computer.</p>
+        <p class="files"><code>compose.yaml</code>, <code>simulator.py</code>, <code>docs/deployment.md</code></p>
+      </div></li>
+      <li><div>
+        <h3>Check every push</h3>
+        <p>Runs the tests, then one real wing simulation through the containers.</p>
+        <p class="files"><code>tests.yml</code></p>
+      </div></li>
+    </ol>
+    </details>
+  </section>
+
+  <section class="split" id="limits">
+    <h2>What it can’t do</h2>
+    <div>
+      <ul class="plain">
+        <li>The wing simulations leave out friction, so the saving in total drag would be smaller than half.</li>
+        <li>The cars are simple blocks with a sloped back, called Ahmed bodies. It can’t predict a real road car.</li>
+        <li>The low-drag car it designed has not been simulated yet.</li>
+        <li>The wing is only judged on how it flies. Its structure isn’t designed, though the load may not move further out than on the starting wing.</li>
+      </ul>
+      <div class="links"><a href="fea-stress-surrogate.html">Next report: Predicting stress in metal parts</a></div>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="wrap">
+  <div class="links"><a href="mailto:michael.forsyth10@gmail.com">michael.forsyth10@gmail.com</a><a href="https://www.linkedin.com/in/michaelforsyth1/">LinkedIn</a><a href="https://github.com/MichaelForsyth2000">GitHub</a><a href="../Michael-Forsyth-CV.pdf">My CV</a><a href="../agents.html">Efficiency agents</a></div>
+  <p class="note">Ship recordings: UniqueShip, Ocean Networks Canada, CC BY 4.0, made louder with the lowest rumble removed. Aircraft tracks: TrajAir, CMU AirLab, CC BY 4.0. Milling data: HMoTP, Shandong University. Car simulations: AhmedML, Ashton and others, CC BY-SA 4.0. Map tiles © OpenStreetMap contributors. Typefaces: Newsreader and Archivo.</p>
+</div></footer>
+<script src="../site.js"></script>
+</body>
+</html>

@@ -23,12 +23,12 @@
 <nav class="menu" id="menu" popover aria-label="Main">
   <div class="wrap">
     <div>
-      <h2>Projects finished</h2>
-      <ul><li><a href="../index.html#acoustic-contact-triage">Identifying ships by sound</a></li><li><a href="../index.html#air-picture-tracker">Tracking aircraft on noisy radar</a></li><li><a href="../index.html#ml-for-machining">Predicting tool wear</a></li><li><a href="../index.html#fea-stress-surrogate">Predicting stress in metal parts</a></li></ul>
+      <h2>Projects</h2>
+      <ul><li><a href="../index.html#acoustic-contact-triage">Identifying ships by sound</a></li><li><a href="../index.html#air-picture-tracker">Tracking aircraft on noisy radar</a></li><li><a href="../index.html#aero-design-copilot">Finding shapes with less drag</a></li><li><a href="../index.html#fea-stress-surrogate">Predicting stress in metal parts</a></li><li><a href="../index.html#ml-for-machining">Predicting tool wear</a></li></ul>
     </div>
     <div>
       <h2>What I’ve learnt</h2>
-      <ul><li><a href="../reports/acoustic-contact-triage.html">How you split the data matters</a></li><li><a href="../reports/air-picture-tracker.html">Break your own system on purpose</a></li><li><a href="../reports/ml-for-machining.html">Try the simple thing first</a></li><li><a href="../reports/fea-stress-surrogate.html">Reach for the physics first</a></li></ul>
+      <ul><li><a href="../reports/acoustic-contact-triage.html">Accuracy fell from 75% to 61.5% on unseen ships</a></li><li><a href="../reports/air-picture-tracker.html">Breaking my own system found two bugs</a></li><li><a href="../reports/aero-design-copilot.html">The simulation found more drag than the model did</a></li><li><a href="../reports/fea-stress-surrogate.html">Plate theory cut the error from 17% to 5%</a></li><li><a href="../reports/ml-for-machining.html">Counting the cuts beat 98 sensor measurements</a></li></ul>
     </div>
     <div>
       <h2>Michael</h2>
@@ -67,7 +67,7 @@
     <h2>Decisions, and why</h2>
     <div>
       <div class="lesson">
-        <h3>A working system, not only a model</h3>
+        <h3>A working system</h3>
         <p>I added a live service on Azure, a version for a small computer beside the radar, and a log of what could go wrong.</p>
       </div>
       <div class="lesson">
@@ -76,7 +76,7 @@
       </div>
       <div class="lesson">
         <h3>Measure it against Stone Soup</h3>
-        <p>A score means little alone. Dstl’s open-source tracker gave me something to compare with that I hadn’t written.</p>
+        <p>Dstl’s open-source tracker gave me something to compare with that I hadn’t written.</p>
       </div>
       <div class="lesson">
         <h3>Keep the more careful way to combine two radars</h3>
@@ -93,16 +93,16 @@
     <h2>What I learnt</h2>
     <div>
       <div class="lesson">
-        <h3>Break it on purpose</h3>
+        <h3>Breaking my own system found two bugs</h3>
         <p>I fed the running system faults, such as a blind radar and a storm of false signals. It found two real bugs. One was a blinded radar that sent empty scans while the status still said “ok”. Both are fixed and now have tests.</p>
       </div>
       <div class="lesson">
-        <h3>A good average can fail when it matters most</h3>
-        <p>My first prediction circles held the aircraft 90% of the time overall, but only 84% in turns. Circles that adapt to the situation kept 88 to 92% in both, and were smaller on average.</p>
+        <h3>A good average hid a problem in turns</h3>
+        <p>My first prediction circles held the aircraft 90% of the time overall, but only 84% in turns. Circles that adapt to the situation kept 88 to 92% in both. The typical circle was smaller, but they grew in turns, so the average area came out slightly larger.</p>
       </div>
       <div class="lesson">
-        <h3>Say so when something doesn’t work well</h3>
-        <p>The flag for unusual movement catches only 20% of sudden reversals at 0.18 false alarms per flight hour. Steep turns are normal at a training airfield. I left the number as it was instead of tuning it for the demo.</p>
+        <h3>The flag misses most sudden reversals</h3>
+        <p>It catches only 20% of them, at 0.18 false alarms per flight hour. Steep turns are normal at a training airfield. I left the number as it was instead of tuning it for the demo.</p>
       </div>
       <div class="lesson">
         <h3>Benchmark against something you didn’t write</h3>
@@ -178,13 +178,13 @@
         <p class="files"><code>motion.py</code></p>
       </div></li>
       <li><div>
-        <h3>Draw honest circles</h3>
+        <h3>Draw circles around the predictions</h3>
         <p>Turns each prediction into a circle that should hold the aircraft 90% of the time.</p>
         <p class="files"><code>conformal.py</code></p>
       </div></li>
       <li><div>
         <h3>Flag the unexpected</h3>
-        <p>Marks a track when it ends up far from its prediction twice in a row. A flag means “look at this”, nothing more.</p>
+        <p>Marks a track when it ends up far from its prediction twice in a row.</p>
         <p class="files"><code>flags.py</code></p>
       </div></li>
       <li><div>
@@ -219,15 +219,15 @@
         <li>It was tuned at one airfield with mostly light aircraft.</li>
         <li>A fake target that flies like a normal aircraft becomes a track in 12 seconds and is never flagged.</li>
       </ul>
-      <div class="links"><a href="ml-for-machining.html">Next report: Predicting tool wear</a></div>
+      <div class="links"><a href="aero-design-copilot.html">Next report: Finding shapes with less drag</a></div>
     </div>
   </section>
 </div>
 </main>
-<footer class="wrap">
+<footer><div class="wrap">
   <div class="links"><a href="mailto:michael.forsyth10@gmail.com">michael.forsyth10@gmail.com</a><a href="https://www.linkedin.com/in/michaelforsyth1/">LinkedIn</a><a href="https://github.com/MichaelForsyth2000">GitHub</a><a href="../Michael-Forsyth-CV.pdf">My CV</a><a href="../agents.html">Efficiency agents</a></div>
-  <p class="note">Ship recordings: UniqueShip, Ocean Networks Canada, CC BY 4.0, made louder with the lowest rumble removed. Aircraft tracks: TrajAir, CMU AirLab, CC BY 4.0. Milling data: HMoTP, Shandong University. Map tiles © OpenStreetMap contributors. Typeface: Hanken Grotesk.</p>
-</footer>
+  <p class="note">Ship recordings: UniqueShip, Ocean Networks Canada, CC BY 4.0, made louder with the lowest rumble removed. Aircraft tracks: TrajAir, CMU AirLab, CC BY 4.0. Milling data: HMoTP, Shandong University. Car simulations: AhmedML, Ashton and others, CC BY-SA 4.0. Map tiles © OpenStreetMap contributors. Typefaces: Newsreader and Archivo.</p>
+</div></footer>
 <script src="../site.js"></script>
 </body>
 </html>
